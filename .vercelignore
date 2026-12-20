@@ -1,0 +1,16 @@
+# Ignore everything, then allow only what the app needs at runtime
+/*
+!/server.py
+!/pyproject.toml
+!/uv.lock
+!/.python-version
+!/vercel.json
+!/app
+!/src
+!/data
+/data/*
+!/data/processed
+/data/processed/*
+!/data/processed/restaurants.parquet
+__pycache__
+*.egg-info

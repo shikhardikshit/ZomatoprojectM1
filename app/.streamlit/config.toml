@@ -32,3 +32,9 @@ headingFontSizes = ["32px", "24px", "24px"]
 headingFontWeights = [600, 600, 600]
 baseRadius = "10px"
 buttonRadius = "10px"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
