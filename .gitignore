@@ -1,6 +1,10 @@
 .env
 .venv/
-data/
+# Raw data stays out of git. The app needs the processed file, also when deployed.
+/data/*
+!/data/processed/
+/data/processed/*
+!/data/processed/restaurants.parquet
 __pycache__/
 *.pyc
 *.egg-info/

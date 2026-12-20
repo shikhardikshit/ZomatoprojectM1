@@ -11,7 +11,7 @@ Checked against Vercel's documentation on 20 December 2026. Nothing has been dep
 | Decision | Choice | Why |
 |---|---|---|
 | How it runs | `st.App` in a new `server.py` | No change to the page or the search code |
-| How it is uploaded | Vercel CLI from your computer | The data file is not in git, so a deployment from GitHub would have no data |
+| How it is uploaded | From GitHub, on each push to `main` | `restaurants.parquet` is in the repository since 20 December 2026. The raw CSV is not |
 | Who can open it | Only people you allow | The dataset lists no licence (E7.09) |
 | Plan | Hobby (free) | Enough for a demo. It allows [personal, non-commercial use only](https://vercel.com/docs/plans/hobby) |
 | Region | Mumbai (`bom1`) | Closest to Bangalore. The default is in the US |
@@ -154,7 +154,7 @@ __pycache__
 
 Protection and the key come **before** the first upload, because the first deployment of a new project can go straight to its production address.
 
-**Step 6. Install the CLI, sign in and create the project.** `vercel link` creates the project without deploying it. Decline if it offers to connect the GitHub repository.
+**Step 6. Install the CLI, sign in and create the project.** `vercel link` creates the project without deploying it. Skip this step and steps 10 and 11 if the project was imported from GitHub, where each push to `main` deploys to production.
 
 ```powershell
 npm install -g vercel
@@ -217,14 +217,14 @@ vercel deploy --prod
 | Build says no entrypoint was found | The `[tool.vercel]` setting is missing, or a different framework was detected | Check step 2, and set the Framework Preset to **Other** |
 | Build says the function is too large | More than 500 MB | Move `huggingface_hub` to an optional dependency, since only ingestion uses it. This saves about 15 MB. Otherwise turn on [large functions](https://vercel.com/docs/functions/limitations#large-functions-beta) (beta) |
 | Page stays on its loading screen | The WebSocket was refused. A 403 on `/_stcore/stream` means the host name did not match | Add `corsAllowedOrigins = ["https://<your address>"]` under `[server]` in `config.toml`, then redeploy. Do not turn off Streamlit's origin or XSRF protection |
-| "The restaurant data is not ready" | The Parquet file was not uploaded | Check `.vercelignore` and that the file exists locally |
+| "The restaurant data is not ready" | The Parquet file was not uploaded | Check that `git ls-files data` lists it, or that it exists locally for a CLI deployment, and check `.vercelignore` |
 | Always "unavailable right now" | Missing or wrong key, or the Groq limit was reached | Read `reason` in the log line. Redeploy after changing a variable |
 | A new release is broken | | Use **Instant Rollback** in the dashboard |
 
 ## 8. Updating and removing it
 
-- **Code:** run the tests, `vercel deploy`, check the preview, then `vercel deploy --prod`.
-- **Data:** run `python -m recommender.ingestion.pipeline` on your computer, then deploy again. Never run it on Vercel.
+- **Code:** run the tests, then push to `main`. Push to another branch first if you want a preview.
+- **Data:** run `python -m recommender.ingestion.pipeline` on your computer, then commit and push `restaurants.parquet`. Never run it on Vercel.
 - **Key:** replace it in Vercel, redeploy, then revoke the old key in the Groq console.
 - **Removal:** delete the Vercel project, then revoke its Groq key.
 

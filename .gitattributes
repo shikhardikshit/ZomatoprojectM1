@@ -1,2 +1,3 @@
 # Keep the line breaks inside quoted CSV fields as they are.
 tests/fixtures/*.csv -text
+*.parquet binary

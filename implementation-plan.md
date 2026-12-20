@@ -334,7 +334,7 @@ If the LLM order is not preferred, keep the rule-based order and use the LLM for
 - [ ] 7.4 Update `architecture.md` where the build differs, including the decisions in section 2.
 - [ ] 7.5 Optional deployment. Settle these first:
   - **Licence:** the dataset lists none. Confirm usage rights before any public release.
-  - **Data file:** `data/` is ignored by git, so the host needs the Parquet file supplied separately.
+  - **Data file:** `restaurants.parquet` is committed, so a host that deploys from git has it. The rest of `data/` is ignored.
   - **Credentials:** use an API key in the platform's secret store.
   - **Spend:** keep the session limit on, and the Groq spend limit if the account is on a paid plan. All visitors share one set of rate limits, so expect the fallback under load.
 

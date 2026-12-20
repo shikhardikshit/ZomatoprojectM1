@@ -106,7 +106,7 @@ Zomato Project M1/
 ├── README.md
 ├── pyproject.toml
 ├── .env.example              # Setting names only, no secrets
-├── .gitignore                # Includes .env and data/
+├── .gitignore                # Includes .env and data/, except restaurants.parquet
 ├── data/
 │   ├── raw/                  # Downloaded CSV
 │   └── processed/            # restaurants.parquet, quality_report.json
