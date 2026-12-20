@@ -1,0 +1,56 @@
+url,address,name,online_order,book_table,rate,votes,phone,location,rest_type,dish_liked,cuisines,approx_cost(for two people),reviews_list,menu_item,listed_in(type),listed_in(city)
+https://www.zomato.com/bangalore/spice-court?context=abc123,"1, Sample Road, Banashankari, Bangalore",Spice Court,Yes,Yes,4.1/5,775,"080 00000000
++91 9000000000",Banashankari,Casual Dining,"Pasta, Lunch Buffet",North Indian,800,"[('Rated 4.0', 'RATED\n  Came with my family, lovely evening'), ('Rated 4.0', 'RATED\n  The kids loved it'), ('Rated 4.0', 'RATED\n  Nice food')]",[],Buffet,BTM
+https://www.zomato.com/bangalore/spice-court?context=abc123,"1, Sample Road, Banashankari, Bangalore",Spice Court,Yes,Yes,4.2 /5,790,"080 00000000
++91 9000000000",Banashankari,Casual Dining,"Pasta, Lunch Buffet",North Indian,850,[],[],Dine-out,BTM
+https://www.zomato.com/bangalore/spice--court-?context=abc123,"1, Sample  Road, Banashankari, Bangalore",SPICE  Court ,Yes,No,4.1/5,780,"080 00000000
++91 9000000000",Banashankari,Casual Dining,,North Indian,800,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/spice-court?context=abc123,"1, Sample Road, Banashankari, Bangalore",Spice Court,Yes,No,4.1/5,775,"080 00000000
++91 9000000000",Banashankari,Casual Dining,,North Indian,800,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/pizza-chain?context=abc123,"2, First Cross, Indiranagar, Bangalore",Pizza Chain,Yes,No,4.5/5,9000,"080 00000000
++91 9000000000",Indiranagar,"Casual Dining, Cafe",,"Pizza, Cafe, Italian",600,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/pizza-chain?context=abc123,"9, Second Cross, Koramangala 5th Block, Bangalore",Pizza Chain,Yes,No,4.6/5,5000,"080 00000000
++91 9000000000",Koramangala 5th Block,"Casual Dining, Cafe",,"Pizza, Cafe, Italian",600,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/cafe-alley?context=abc123,"3, AnvitaÃÂ¢ÃÂÃÂs Lane, JP Nagar, Bangalore",CafÃÂÃÂ© Down The Alley,Yes,No,4.0/5,20,"080 00000000
++91 9000000000",JP Nagar,Cafe,,Cafe,500,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/cafe-alley?context=abc123,"3, AnvitaÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂs Lane, JP Nagar, Bangalore",CafÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ© Down The Alley,Yes,No,4.0/5,20,"080 00000000
++91 9000000000",JP Nagar,Cafe,,Cafe,500,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/cafe-alley?context=abc123,"3, Anvita’s Lane, JP Nagar, Bangalore",Café Down The Alley,Yes,No,4.0/5,20,"080 00000000
++91 9000000000",JP Nagar,Cafe,,Cafe,500,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/gap-brewery?context=abc123,"4, Outer Ring Road, Marathahalli, Bangalore",Gap Brewery,Yes,No,,475,"080 00000000
++91 9000000000",Marathahalli,Microbrewery,,North Indian,"1,500",[],[],Drinks & nightlife,BTM
+https://www.zomato.com/bangalore/gap-brewery?context=abc123,"4, Outer Ring Road, Marathahalli, Bangalore",Gap Brewery,Yes,No,4.5/5,456,"080 00000000
++91 9000000000",Marathahalli,Microbrewery,,North Indian,"1,500","[('Rated 4.0', 'RATED\n  Came with my family, lovely evening'), ('Rated 4.0', 'RATED\n  The kids loved it'), ('Rated 4.0', 'RATED\n  Nice food')]",[],Dine-out,BTM
+https://www.zomato.com/bangalore/new-place?context=abc123,"5, Main Road, HSR, Bangalore",New Place,Yes,No,NEW,0,"080 00000000
++91 9000000000",HSR,Quick Bites,,North Indian,"1,200",[],[],Delivery,BTM
+https://www.zomato.com/bangalore/dash-place?context=abc123,"6, Main Road, HSR, Bangalore",Dash Place,Yes,No,-,0,"080 00000000
++91 9000000000",HSR,Quick Bites,,North Indian,,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/bare-place?context=abc123,"7, Main Road, HSR, Bangalore",Bare Place,Yes,No,,0,"080 00000000
++91 9000000000",HSR,,,,40,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/nowhere-diner?context=abc123,"8, Unknown Road, Bangalore",Nowhere Diner,Yes,No,,0,"080 00000000
++91 9000000000",,,,,,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/na?context=abc123,"10, Church Street, Bangalore",NA,Yes,No,3.5/5,12,"080 00000000
++91 9000000000",Church Street,Casual Dining,,North Indian,500,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/bella?s-kitchen?context=abc123,"11, Church Street, Bangalore",Bella?s Kitchen,Yes,No,3.6/5,15,"080 00000000
++91 9000000000",Church Street,Casual Dining,," Italian, , Italian,Pizza ,",500,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/odd-rating?context=abc123,"12, Church Street, Bangalore",Odd Rating,Yes,No,6.1/5,15,"080 00000000
++91 9000000000",Church Street,Casual Dining,,North Indian,free,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/quick-wok?context=abc123,"13, BTM Main, BTM, Bangalore",Quick Wok,Yes,No,3.4/5,6,"080 00000000
++91 9000000000",BTM,"Takeaway, Delivery",,Chinese,300,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/ghost-kitchen?context=abc123,"14, BTM Main, BTM, Bangalore",Ghost Kitchen,Yes,No,3.4/5,6,"080 00000000
++91 9000000000",BTM,Delivery,,Biryani,300,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/diner-bar?context=abc123,"15, BTM Main, BTM, Bangalore",Diner Bar,Yes,No,4.0/5,90,"080 00000000
++91 9000000000",BTM,"Casual Dining, Bar",,North Indian,"1,400","[('Rated 4.0', 'RATED\n  Came with my family, lovely evening'), ('Rated 4.0', 'RATED\n  The kids loved it'), ('Rated 4.0', 'RATED\n  Nice food')]",[],Pubs and bars,BTM
+https://www.zomato.com/bangalore/barbeque-yard?context=abc123,"16, BTM Main, BTM, Bangalore",Barbeque Yard,Yes,No,4.0/5,90,"080 00000000
++91 9000000000",BTM,Casual Dining,,North Indian,500,"[('Rated 4.0', 'RATED\n  Please update the menu'), ('Rated 4.0', 'RATED\n  A couple of friends joined'), ('Rated 4.0', 'RATED\n  Great family barbeque')]",[],Delivery,BTM
+https://www.zomato.com/bangalore/moonlight-terrace?context=abc123,"17, MG Road, Bangalore",Moonlight Terrace,Yes,No,4.3/5,210,"080 00000000
++91 9000000000",MG Road,Fine Dining,,North Indian,"2,500","[('Rated 4.0', 'RATED\n  Perfect date night, rooftop views'), ('Rated 4.0', 'RATED\n  Very romantic rooftop place')]",[],Delivery,BTM
+https://www.zomato.com/bangalore/dosa-stall?context=abc123,"18, Food Court, Whitefield, Bangalore",Dosa Stall,Yes,No,3.9/5,30,"080 00000000
++91 9000000000",Whitefield,Food Court,,South Indian,200,[],[],Delivery,BTM
+https://www.zomato.com/bangalore/juice-stall?context=abc123,"18, Food Court, Whitefield, Bangalore",Juice Stall,Yes,No,3.9/5,30,"080 00000000
++91 9000000000",Whitefield,Food Court,,Juices,200,[],[],Delivery,BTM
+"https://www.zomato.com/bangalore/quote,-unquote?context=abc123","19, ""Old"" Building,
+Ulsoor, Bangalore","Quote, Unquote",Yes,No,4.1/5,33,"080 00000000
++91 9000000000",Ulsoor,Casual Dining,,North Indian,500,"[('Rated 4.0', 'broken",[],Delivery,BTM
+https://www.zomato.com/bangalore/koramangala-corner?context=abc123,"20, Koramangala, Bangalore",Koramangala Corner,Yes,No,3.8/5,44,"080 00000000
++91 9000000000",Koramangala,Casual Dining,,North Indian,500,[],[],Delivery,BTM

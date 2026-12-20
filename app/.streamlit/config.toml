@@ -1,0 +1,34 @@
+# Colours, fonts and shapes from stitch_bangalore_restaurant_finder/. Anything a theme cannot
+# express is in app/styles.css.
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#FF6B5E"
+backgroundColor = "#121110"
+secondaryBackgroundColor = "#272422"
+textColor = "#F5F1EC"
+borderColor = "#3A3532"
+showWidgetBorder = true
+
+# Amber is for stars, warnings and delivery only. Blue is for notices.
+orangeColor = "#F5B841"
+orangeTextColor = "#F5B841"
+orangeBackgroundColor = "#292216"
+yellowColor = "#F5B841"
+yellowTextColor = "#F5F1EC"
+yellowBackgroundColor = "#292216"
+blueColor = "#7FB2E5"
+blueTextColor = "#F5F1EC"
+blueBackgroundColor = "#1A232D"
+grayTextColor = "#B5ADA5"
+grayBackgroundColor = "#272422"
+
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap, sans-serif"
+headingFontSizes = ["32px", "24px", "24px"]
+headingFontWeights = [600, 600, 600]
+baseRadius = "10px"
+buttonRadius = "10px"

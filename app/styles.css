@@ -1,0 +1,165 @@
+/* What the theme in .streamlit/config.toml cannot express. The st-key-* classes come from the
+   keys set in streamlit_app.py. */
+
+.stMainBlockContainer {
+  max-width: 1360px;
+  padding: 24px 32px 32px;
+}
+
+.st-key-page_header {
+  border-bottom: 1px solid #3a3532;
+  padding-bottom: 24px;
+  margin-bottom: 16px;
+}
+.st-key-page_header p,
+.st-key-results_header p {
+  color: #b5ada5;
+}
+.st-key-page_footer {
+  border-top: 1px solid #3a3532;
+  margin-top: 32px;
+  padding-top: 24px;
+}
+.st-key-page_footer p {
+  color: #b5ada5;
+}
+[data-testid="stCaptionContainer"] { opacity: 1; }
+h1 { letter-spacing: -0.5px; line-height: 40px; }
+h2, h3 { letter-spacing: -0.25px; line-height: 32px; }
+
+/* Preferences panel */
+[data-testid="stForm"] {
+  background: #1c1a19;
+  border: 1px solid #3a3532;
+  border-radius: 16px;
+  padding: 24px;
+}
+[data-testid="stForm"] [data-testid="stWidgetLabel"] p {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.st-key-preferences_panel [data-testid="stCaptionContainer"] p {
+  color: #b5ada5;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Chips. Selected states are coral with dark text, not white */
+[data-testid="stForm"] button[data-variant="pills"] {
+  background: #272422;
+  border: 1px solid #3a3532;
+  border-radius: 10px;
+  color: #f5f1ec;
+  font-weight: 500;
+  padding: 8px 16px;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+[data-testid="stForm"] button[data-variant="pills"]:hover { background: #23201e; }
+[data-testid="stForm"] button[data-variant="pills"][data-selected="true"],
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stMultiSelectTag"],
+[data-testid="stForm"] [data-baseweb="tag"] {
+  background: #ff6b5e;
+  border-color: #ff6b5e;
+  color: #121110;
+  font-weight: 600;
+}
+[data-testid="stForm"] button[data-variant="pills"][data-selected="true"] *,
+[data-testid="stFormSubmitButton"] button *,
+[data-testid="stForm"] [data-baseweb="tag"] * {
+  color: #121110;
+  font-weight: 600;
+}
+[data-testid="stFormSubmitButton"] button:hover { opacity: 0.9; }
+[role="radiogroup"]:has(> button[data-variant="pills"]),
+[data-testid="stForm"] div:has(> button[data-variant="pills"]) { gap: 8px; }
+
+/* Touch targets of at least 44px, icons in the two search boxes, and a clear focus ring */
+[data-testid="stForm"] button[data-variant="pills"],
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stSelectbox"] [role="group"],
+[data-testid="stMultiSelect"] [role="group"] {
+  min-height: 44px;
+}
+[data-testid="stSelectbox"] [role="group"],
+[data-testid="stMultiSelect"] [role="group"] {
+  background-position: 14px 12px;
+  background-repeat: no-repeat;
+  background-size: 20px;
+  padding-left: 36px;
+}
+[data-testid="stSelectbox"] [role="group"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b5ada5'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+[data-testid="stMultiSelect"] [role="group"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b5ada5'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+}
+button:focus-visible {
+  outline: 2px solid #ff6b5e;
+  outline-offset: 2px;
+}
+
+/* Result cards */
+[class*="st-key-card_"],
+.st-key-overview {
+  background: #1c1a19;
+  border: 1px solid #3a3532;
+  border-radius: 16px;
+  padding: 24px;
+}
+.st-key-card_1 { border-color: rgb(181 173 165 / 40%); }
+[class*="st-key-fit_"] {
+  background: #23201e;
+  border: 1px solid #2e2a27;
+  border-radius: 10px;
+  padding: 16px;
+}
+[class*="st-key-fit_"] [data-testid="stCaptionContainer"] p {
+  color: #b5ada5;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.st-key-overview [data-testid="stCaptionContainer"] p { color: #7fb2e5; font-size: 14px; }
+.stMarkdownBadge { border: 1px solid #3a3532; padding: 4px 8px; }
+
+/* Notices */
+[data-testid="stAlertContainer"] { border: 1px solid #3a3532; border-radius: 10px; }
+
+/* Two columns on wide screens: a fixed panel that stays in view, and fluid results */
+@media (min-width: 1024px) {
+  .st-key-page_body > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { gap: 32px; }
+  .st-key-page_body > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {
+    flex: 0 0 380px;
+    width: 380px;
+    min-width: 0;
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+    /* The panel is taller than most screens, so it scrolls on its own. Without this the button
+       would be out of reach until the end of the results. */
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    scrollbar-color: #3a3532 transparent;
+    scrollbar-width: thin;
+  }
+  .st-key-page_body > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+@media (max-width: 1023.98px) {
+  .stMainBlockContainer { padding: 24px 16px; }
+  .st-key-page_body > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; gap: 32px; }
+  .st-key-page_body > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  h1 { font-size: 26px !important; line-height: 34px; letter-spacing: -0.25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

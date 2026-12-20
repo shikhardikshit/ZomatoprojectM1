@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Restaurant Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B5E',
+        'on-primary': '#121110',
+        'surface': '#121110',
+        'on-surface': '#F5F1EC',
+        'on-surface-variant': '#B5ADA5',
+        'surface-container-low': '#171514',
+        'surface-container': '#1C1A19',
+        'surface-container-high': '#272422',
+        'surface-tint': '#23201E',
+        'outline': '#3A3532',
+        'outline-subtle': '#2E2A27',
+        'amber': '#F5B841',
+        'on-amber': '#121110',
+        'amber-surface': '#292216',
+        'info': '#7FB2E5',
+        'on-info': '#121110',
+        'info-surface': '#1A232D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'input': '10px',
+        'DEFAULT': '10px',
+        'card': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Outfit"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Slim Header -->
+  <header class="border-b border-outline bg-surface">
+    <div class="max-w-[1360px] mx-auto px-md lg:px-xl py-lg flex flex-col gap-xs">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+        Bangalore restaurant finder
+      </h1>
+      <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+        Tell us what you like and get a short list of places to try. Bangalore only.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Layout -->
+  <main class="flex-1 w-full max-w-[1360px] mx-auto px-md lg:px-xl py-lg lg:py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-xl items-start">
+
+      <!-- Left: Sticky Preferences Panel (~380px on desktop) -->
+      <aside aria-label="Dining preferences" class="w-full lg:sticky lg:top-lg rounded-card bg-surface-container border border-outline p-lg">
+        <form id="preferences-form" class="flex flex-col gap-lg" onsubmit="return false;">
+
+          <!-- 1. Area in Bangalore -->
+          <div class="flex flex-col gap-sm relative" id="area-dropdown-wrapper">
+            <label for="area-search-input" data-design-text-token="label-lg" class="text-label-lg text-on-surface">
+              Area in Bangalore
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">location_on</span>
+              <input id="area-search-input" type="text" value="Indiranagar" placeholder="Anywhere in Bangalore" role="combobox" aria-expanded="false" aria-controls="area-listbox" aria-autocomplete="list" autocomplete="off" class="min-h-[44px] w-full pl-[44px] pr-[44px] py-sm rounded-input bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+              <button id="area-toggle-btn" type="button" aria-label="Toggle area options" class="min-h-[44px] min-w-[44px] absolute right-0 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+            <ul id="area-listbox" role="listbox" hidden class="absolute top-full left-0 right-0 mt-xs z-20 rounded-input bg-surface-container-high border border-outline py-xs max-h-60 overflow-y-auto">
+              <li role="option" data-value="Anywhere in Bangalore" class="min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer">Anywhere in Bangalore</li>
+              <li role="option" data-value="Koramangala (all blocks)" class="min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer">Koramangala (all blocks)</li>
+              <li role="option" data-value="Indiranagar" aria-selected="true" class="min-h-[44px] px-md py-sm flex items-center justify-between text-body-md bg-primary text-on-primary font-semibold cursor-pointer">
+                <span>Indiranagar</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              </li>
+              <li role="option" data-value="HSR" class="min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer">HSR</li>
+              <li role="option" data-value="Jayanagar" class="min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer">Jayanagar</li>
+              <li role="option" data-value="Malleshwaram" class="min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer">Malleshwaram</li>
+              <li role="option" data-value="Church Street &amp; MG Road" class="min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer">Church Street &amp; MG Road</li>
+            </ul>
+          </div>
+
+          <!-- 2. Budget for two people -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend data-design-text-token="label-lg" class="text-label-lg text-on-surface mb-xs">
+              Budget for two people
+            </legend>
+            <div class="flex flex-wrap gap-sm" id="budget-chips">
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" data-budget="Any" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Any</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" data-budget="Low (up to ₹400)" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Low (up to ₹400)</span>
+              </button>
+              <button data-component-id="chip-action-selected" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="true" data-budget="Medium (₹401 to ₹1,000)" class="min-h-[44px] px-md py-sm rounded-input bg-primary text-on-primary border border-primary font-body text-label-md font-semibold inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span data-design-text-token="label-md">Medium (₹401 to ₹1,000)</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" data-budget="High (above ₹1,000)" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">High (above ₹1,000)</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- 3. Cuisines -->
+          <div class="flex flex-col gap-sm">
+            <label for="cuisine-search-input" data-design-text-token="label-lg" class="text-label-lg text-on-surface">
+              Cuisines
+            </label>
+            <div id="selected-cuisines" class="flex flex-wrap gap-sm">
+              <!-- COMPONENT: chip-input -->
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="min-h-[44px] pl-md pr-xs py-xs rounded-full bg-primary text-on-primary font-body text-label-md font-semibold inline-flex items-center gap-xs">
+                <span data-design-text-token="label-md">Italian</span>
+                <button type="button" aria-label="Remove Italian" class="remove-cuisine-btn min-h-[36px] min-w-[36px] rounded-full inline-flex items-center justify-center text-on-primary hover:bg-surface/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </span>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="cuisine-search-input" type="search" placeholder="Any cuisine" class="min-h-[44px] w-full pl-[44px] pr-md py-sm rounded-input bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- 4. Minimum rating -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="min-rating-slider" data-design-text-token="label-lg" class="text-label-lg text-on-surface">
+                Minimum rating
+              </label>
+              <span id="min-rating-value" data-design-text-token="label-lg" class="text-label-lg text-on-surface tabular-nums inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px] text-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>4.0+</span>
+              </span>
+            </div>
+            <div class="min-h-[44px] flex items-center">
+              <input id="min-rating-slider" type="range" min="0" max="5" step="0.5" value="4" class="w-full h-2 rounded-full bg-surface-container-high accent-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            </div>
+            <div class="flex justify-between text-label-sm text-on-surface-variant tabular-nums">
+              <span>0 (Any)</span>
+              <span>2.5</span>
+              <span>5.0</span>
+            </div>
+            <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant text-pretty">
+              0 means any rating. Anything higher leaves out places with no rating.
+            </p>
+          </div>
+
+          <!-- 5. Nice to have -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend data-design-text-token="label-lg" class="text-label-lg text-on-surface mb-xs">
+              Nice to have
+            </legend>
+            <div class="flex flex-wrap gap-sm" id="nice-to-have-chips">
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">family_restroom</span>
+                <span data-design-text-token="label-md">Family friendly</span>
+              </button>
+
+              <button data-component-id="chip-with-icon-selected" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="true" class="min-h-[44px] px-md py-sm rounded-input bg-primary text-on-primary border border-primary font-body text-label-md font-semibold inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px] text-on-primary" aria-hidden="true">favorite</span>
+                <span data-design-text-token="label-md">Romantic</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">deck</span>
+                <span data-design-text-token="label-md">Outdoor seating</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">nightlife</span>
+                <span data-design-text-token="label-md">Nightlife</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">brunch_dining</span>
+                <span data-design-text-token="label-md">Buffet</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-md">Quick service</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- 6. Anything else? -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="notes-textarea" data-design-text-token="label-lg" class="text-label-lg text-on-surface">
+                Anything else?
+              </label>
+              <span id="notes-counter" data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant tabular-nums">
+                42/300
+              </span>
+            </div>
+            <textarea id="notes-textarea" rows="3" maxlength="300" placeholder="For example: birthday dinner with my parents" aria-describedby="notes-helper" class="w-full px-md py-sm rounded-input bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline font-body text-body-md resize-y focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">Quiet corner table for an anniversary date</textarea>
+            <p id="notes-helper" data-design-text-token="label-md" class="text-label-md text-on-surface-variant text-pretty">
+              Notes are sent to an AI service (Groq) to rank and explain results, so leave out personal details. They do not change the filters above.
+            </p>
+          </div>
+
+          <!-- 7. Always-visible info note -->
+          <div role="note" class="rounded-input bg-info-surface border border-info/30 p-md flex items-start gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-info shrink-0 mt-xs" aria-hidden="true">info</span>
+            <p data-design-text-token="label-md" class="text-label-md text-on-surface text-pretty">
+              Allergy or diet needs? This data cannot confirm them, so always check with the restaurant.
+            </p>
+          </div>
+
+          <!-- 8. Primary Submit Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[44px] px-lg py-sm rounded-input bg-primary text-on-primary font-body text-label-lg inline-flex items-center justify-center gap-sm border border-primary transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Find restaurants</span>
+          </button>
+
+        </form>
+      </aside>
+
+      <!-- Right: Results Column -->
+      <section aria-label="Restaurant recommendations" class="flex flex-col gap-lg">
+
+        <!-- Results Header & Summary -->
+        <div class="flex flex-col gap-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Recommendations
+          </h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+            Results for: Indiranagar · medium budget · Italian · rated 4 and above · romantic
+          </p>
+        </div>
+
+        <!-- AI Summary Box -->
+        <div class="rounded-card bg-surface-container border border-outline p-lg flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-info" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="text-label-md text-info">Shortlist overview</span>
+          </div>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface text-pretty">
+            Osteria Tamarind and Trattoria Malgudi are the strongest fits for a quiet, romantic Italian dinner in Indiranagar under ₹1,000. Casa Ulsoor offers a lively courtyard alternative, while Vespa Cloud Kitchen is delivery-only and Bistro 100ft is a newer unrated spot included to round out your options.
+          </p>
+        </div>
+
+        <!-- 5 Stacked Result Cards -->
+        <div class="flex flex-col gap-md">
+
+          <!-- Card #1 (Slightly more prominent) -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-card bg-surface-container border border-on-surface-variant/40 p-lg lg:p-xl flex flex-col gap-md">
+            <header class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex flex-wrap items-baseline gap-sm">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">#1</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Osteria Tamarind
+                </h3>
+                <span data-design-text-token="label-sm" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-sm text-on-surface">
+                  Best match
+                </span>
+              </div>
+              <div class="flex items-center gap-xs tabular-nums">
+                <span class="material-symbols-outlined text-[20px] text-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">4.6</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">(2,410 votes)</span>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm text-body-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="body-md">Indiranagar · ₹950 for two</span>
+            </div>
+
+            <div class="flex flex-wrap gap-sm">
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Italian</span>
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Mediterranean</span>
+            </div>
+
+            <div class="rounded-input bg-surface-tint border border-outline-subtle p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase tracking-wide">Why it fits</span>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface text-pretty">
+                Top-rated in Indiranagar for a calm, low-lit anniversary dinner within your ₹1,000 budget, with intimate two-top tables away from the main bar.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card #2 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-surface-container border border-outline p-lg flex flex-col gap-md">
+            <header class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-variant tabular-nums">#2</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Trattoria Malgudi
+                </h3>
+              </div>
+              <div class="flex items-center gap-xs tabular-nums">
+                <span class="material-symbols-outlined text-[20px] text-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">4.4</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">(1,830 votes)</span>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm text-body-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="body-md">Indiranagar · ₹900 for two</span>
+            </div>
+
+            <div class="flex flex-wrap gap-sm">
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Italian</span>
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Wood-fired Pizza</span>
+            </div>
+
+            <div class="rounded-input bg-surface-tint border border-outline-subtle p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase tracking-wide">Why it fits</span>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface text-pretty">
+                Warm neighbourhood trattoria known for fresh handmade pasta and unhurried service that suits a relaxed evening conversation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card #3 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-surface-container border border-outline p-lg flex flex-col gap-md">
+            <header class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-variant tabular-nums">#3</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Casa Ulsoor
+                </h3>
+              </div>
+              <div class="flex items-center gap-xs tabular-nums">
+                <span class="material-symbols-outlined text-[20px] text-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">4.2</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">(940 votes)</span>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm text-body-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="body-md">Indiranagar · ₹850 for two</span>
+            </div>
+
+            <div class="flex flex-wrap gap-sm">
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Italian</span>
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Continental</span>
+            </div>
+
+            <div class="rounded-input bg-surface-tint border border-outline-subtle p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase tracking-wide">Why it fits</span>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface text-pretty">
+                Solid mid-range Italian menu with candlelit tables, though the indoor dining room can get slightly livelier on weekend nights.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card #4 (Delivery only) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-surface-container border border-outline p-lg flex flex-col gap-md">
+            <header class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-variant tabular-nums">#4</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Vespa Cloud Kitchen
+                </h3>
+                <span data-design-text-token="label-sm" class="px-sm py-xs rounded-sm bg-amber-surface border border-amber/40 text-label-sm text-amber inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">takeout_dining</span>
+                  <span>Delivery only</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-xs tabular-nums">
+                <span class="material-symbols-outlined text-[20px] text-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">4.1</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">(520 votes)</span>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm text-body-md text-on-surface-variant tabular-nums">
+              <span data-design-text-token="body-md">Indiranagar · ₹650 for two</span>
+            </div>
+
+            <div class="flex flex-wrap gap-sm">
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Italian</span>
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Pasta</span>
+            </div>
+
+            <div class="rounded-input bg-surface-tint border border-outline-subtle p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase tracking-wide">Why it fits</span>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface text-pretty">
+                Well-reviewed baked pastas and tiramisu at an approachable price, best kept as an option if you decide to celebrate at home instead of dining out.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card #5 (Unrated + Cost not listed) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-surface-container border border-outline p-lg flex flex-col gap-md">
+            <header class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-variant tabular-nums">#5</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Bistro 100ft
+                </h3>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">star_outline</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Not rated</span>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm text-body-md text-on-surface-variant">
+              <span data-design-text-token="body-md">Indiranagar · Cost not listed</span>
+            </div>
+
+            <div class="flex flex-wrap gap-sm">
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Italian</span>
+              <span data-design-text-token="label-md" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline text-label-md text-on-surface-variant">Bakery</span>
+            </div>
+
+            <div class="rounded-input bg-surface-tint border border-outline-subtle p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant uppercase tracking-wide">Why it fits</span>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface text-pretty">
+                A smaller Indiranagar Italian kitchen with a quiet evening atmosphere, though it lacks listed pricing and enough ratings to verify consistency.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-outline bg-surface mt-xl">
+    <div class="max-w-[1360px] mx-auto px-md lg:px-xl py-lg">
+      <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+        Based on a fixed snapshot of Zomato listings in Bangalore. Ratings, prices and opening status may be out of date.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Area searchable dropdown
+      const areaInput = document.getElementById('area-search-input');
+      const areaToggle = document.getElementById('area-toggle-btn');
+      const areaListbox = document.getElementById('area-listbox');
+      const areaOptions = Array.from(areaListbox.querySelectorAll('[role="option"]'));
+
+      function openListbox() {
+        areaListbox.hidden = false;
+        areaInput.setAttribute('aria-expanded', 'true');
+      }
+      function closeListbox() {
+        areaListbox.hidden = true;
+        areaInput.setAttribute('aria-expanded', 'false');
+      }
+
+      areaToggle.addEventListener('click', function () {
+        if (areaListbox.hidden) openListbox();
+        else closeListbox();
+      });
+
+      areaInput.addEventListener('focus', openListbox);
+      areaInput.addEventListener('input', function () {
+        const query = areaInput.value.trim().toLowerCase();
+        areaOptions.forEach(function (opt) {
+          const text = opt.getAttribute('data-value').toLowerCase();
+          opt.hidden = query !== '' && !text.includes(query);
+        });
+        openListbox();
+      });
+
+      areaOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          areaInput.value = opt.getAttribute('data-value');
+          areaOptions.forEach(function (o) {
+            o.removeAttribute('aria-selected');
+            o.className = 'min-h-[44px] px-md py-sm flex items-center text-body-md text-on-surface hover:bg-surface-tint cursor-pointer';
+            const check = o.querySelector('.material-symbols-outlined');
+            if (check) check.remove();
+          });
+          opt.setAttribute('aria-selected', 'true');
+          opt.className = 'min-h-[44px] px-md py-sm flex items-center justify-between text-body-md bg-primary text-on-primary font-semibold cursor-pointer';
+          opt.innerHTML = '<span>' + opt.getAttribute('data-value') + '</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>';
+          closeListbox();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!document.getElementById('area-dropdown-wrapper').contains(e.target)) {
+          closeListbox();
+        }
+      });
+
+      // 2. Single-choice Budget chips
+      const budgetButtons = document.querySelectorAll('#budget-chips button');
+      budgetButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          budgetButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'min-h-[44px] px-md py-sm rounded-input bg-primary text-on-primary border border-primary font-body text-label-md font-semibold inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+        });
+      });
+
+      // 3. Removable Cuisine chips
+      const cuisinesContainer = document.getElementById('selected-cuisines');
+      cuisinesContainer.addEventListener('click', function (e) {
+        const removeBtn = e.target.closest('.remove-cuisine-btn');
+        if (removeBtn) {
+          const chip = removeBtn.closest('[data-component-type="chip"]');
+          if (chip) chip.remove();
+        }
+      });
+
+      // 4. Minimum rating slider
+      const ratingSlider = document.getElementById('min-rating-slider');
+      const ratingValue = document.getElementById('min-rating-value');
+      ratingSlider.addEventListener('input', function () {
+        const val = parseFloat(ratingSlider.value);
+        const label = val === 0 ? '0 (Any)' : val.toFixed(1) + '+';
+        ratingValue.querySelector('span:last-child').textContent = label;
+      });
+
+      // 5. Multi-select Nice to have chips
+      const niceButtons = document.querySelectorAll('#nice-to-have-chips button');
+      niceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (pressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'min-h-[44px] px-md py-sm rounded-input bg-surface-container-high text-on-surface border border-outline font-body text-label-md inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-surface-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            if (icon) {
+              icon.classList.remove('text-on-primary');
+              icon.classList.add('text-on-surface-variant');
+            }
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.className = 'min-h-[44px] px-md py-sm rounded-input bg-primary text-on-primary border border-primary font-body text-label-md font-semibold inline-flex items-center gap-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+            if (icon) {
+              icon.classList.remove('text-on-surface-variant');
+              icon.classList.add('text-on-primary');
+            }
+          }
+        });
+      });
+
+      // 6. Notes character counter
+      const notesTextarea = document.getElementById('notes-textarea');
+      const notesCounter = document.getElementById('notes-counter');
+      function updateCounter() {
+        notesCounter.textContent = notesTextarea.value.length + '/300';
+      }
+      notesTextarea.addEventListener('input', updateCounter);
+      updateCounter();
+    })();
+  </script>
+
+
+
+</body></html>
